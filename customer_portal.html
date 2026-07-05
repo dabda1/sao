@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة العميل | ApexCRM</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Progress Steps styling for Customer portal */
+        .progress-steps-container {
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .steps-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .steps-line-bg {
+            position: absolute;
+            top: 25px;
+            left: 5%;
+            width: 90%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 1;
+            border-radius: 2px;
+        }
+
+        .steps-line-fill {
+            position: absolute;
+            top: 25px;
+            left: 5%;
+            width: 0%; /* Dynamic fill based on stage */
+            height: 4px;
+            background: var(--gradient-primary);
+            z-index: 1.5;
+            border-radius: 2px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 2;
+            cursor: default;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #191b29;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+            font-size: 1.1rem;
+        }
+
+        .step-item.active .step-circle {
+            background: #090a0f;
+            border-color: #00f2fe;
+            color: #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            transform: scale(1.1);
+        }
+
+        .step-item.completed .step-circle {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.3);
+        }
+
+        .step-label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .step-item.active .step-label {
+            color: #fff;
+        }
+
+        .step-item.completed .step-label {
+            color: #fff;
+        }
+
+        /* Two columns details structure */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .portal-card {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .portal-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .portal-card h3 i {
+            color: #4facfe;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.95rem;
+        }
+
+        .detail-row span {
+            color: var(--text-secondary);
+        }
+
+        .detail-row strong {
+            color: #fff;
+        }
+
+        /* Messages log */
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feedback-form textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 0.92rem;
+            outline: none;
+            resize: none;
+            height: 120px;
+            transition: var(--transition-smooth);
+        }
+
+        .feedback-form textarea:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.15);
+        }
+    </style>
+</head>
+<body class="rtl-mode">
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">A</div>
+                    <span class="logo-text">Apex<span class="text-gradient">Portal</span></span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span data-i18n="portal-menu-status">متابعة الصفقة</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 10px;">
+                <button id="theme-toggle" class="btn-secondary" style="justify-content: flex-start;">
+                    <i data-lucide="sun"></i>
+                    <span id="theme-btn-text" data-i18n="theme-dark">المظهر الداكن</span>
+                </button>
+                <button id="lang-toggle" class="btn-secondary" style="justify-content: flex-start;">
+                    <i data-lucide="languages"></i>
+                    <span id="lang-btn-text">English</span>
+                </button>
+                <button id="logout-btn" class="btn-secondary" style="color: var(--color-danger); border-color: rgba(239,68,68,0.2); justify-content: flex-start;">
+                    <i data-lucide="log-out"></i>
+                    <span data-i18n="btn-logout">تسجيل الخروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title-section">
+                    <h1 id="portal-welcome-title">أهلاً بك</h1>
+                    <p id="portal-welcome-subtitle" data-i18n="portal-header-subtitle">بوابة الخدمات والصفقات التفاعلية الخاصة بالعملاء.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="user-profile">
+                        <div class="avatar" id="portal-avatar">CU</div>
+                        <div class="user-info">
+                            <span class="user-name" id="portal-user-name">اسم العميل</span>
+                            <span class="user-role" data-i18n="portal-user-role">عميل متميز</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-body">
+                
+                <!-- Section 1: Progress Steps of Deal -->
+                <div class="progress-steps-container glass">
+                    <div class="steps-line-bg"></div>
+                    <div class="steps-line-fill" id="progress-line-fill"></div>
+                    
+                    <div class="steps-wrapper">
+                        <!-- Step 1: Lead -->
+                        <div class="step-item" id="step-lead">
+                            <div class="step-circle">1</div>
+                            <span class="step-label" data-i18n="status-lead">جديد</span>
+                        </div>
+                        
+                        <!-- Step 2: Contacted -->
+                        <div class="step-item" id="step-contacted">
+                            <div class="step-circle">2</div>
+                            <span class="step-label" data-i18n="status-contacted">تم التواصل</span>
+                        </div>
+                        
+                        <!-- Step 3: Proposal -->
+                        <div class="step-item" id="step-proposal">
+                            <div class="step-circle">3</div>
+                            <span class="step-label" data-i18n="status-proposal">تقديم العرض</span>
+                        </div>
+                        
+                        <!-- Step 4: Won/Lost -->
+                        <div class="step-item" id="step-closing">
+                            <div class="step-circle"><i data-lucide="award" style="width:18px; height:18px;"></i></div>
+                            <span class="step-label" id="closing-step-label" data-i18n="status-won">تم الفوز</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Data grid -->
+                <div class="portal-grid">
+                    
+                    <!-- Customer details -->
+                    <div class="portal-card glass">
+                        <h3 data-i18n="portal-profile-title"><i data-lucide="user-check"></i> بيانات ملف العقد</h3>
+                        
+                        <div class="detail-row">
+                            <span data-i18n="form-label-name">الاسم بالكامل:</span>
+                            <strong id="client-detail-name">-</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span data-i18n="form-label-company">الشركة / المنشأة:</span>
+                            <strong id="client-detail-company">-</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span data-i18n="form-label-email">البريد الإلكتروني:</span>
+                            <strong id="client-detail-email">-</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span data-i18n="form-label-phone">رقم الجوال:</span>
+                            <strong id="client-detail-phone">-</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span data-i18n="form-label-value">قيمة الصفقة الإجمالية:</span>
+                            <strong id="client-detail-value" style="color: #4facfe;">-</strong>
+                        </div>
+                    </div>
+
+                    <!-- Client tasks list -->
+                    <div class="portal-card glass">
+                        <h3 data-i18n="portal-tasks-title"><i data-lucide="check-square"></i> خطة العمل والمتابعة</h3>
+                        <div class="tasks-container" id="portal-tasks-list" style="margin-top: 0; max-height: 250px; overflow-y: auto;">
+                            <!-- Injected by JS -->
+                        </div>
+                        <div class="empty-state hidden" id="portal-tasks-empty" style="padding: 1.5rem;">
+                            <i data-lucide="clipboard-list" class="empty-icon" style="width:36px; height:36px;"></i>
+                            <p data-i18n="no-tasks-found" style="font-size:0.85rem;">لا توجد خطط عمل معلقة حالياً</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Section 3: Messages feedback -->
+                <div class="portal-card glass" style="max-width: 800px; margin: 0 auto;">
+                    <h3 data-i18n="portal-feedback-title"><i data-lucide="message-square"></i> إرسال استفسار أو تعليق للمبيعات</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;" data-i18n="portal-feedback-desc">
+                        اكتب رسالتك وسيتلقى مدير الحساب إشعاراً فورياً في لوحة التحكم للرد عليك في أقرب وقت.
+                    </p>
+                    <form id="portal-feedback-form" class="feedback-form">
+                        <textarea id="feedback-message" required placeholder="مثال: يرجى التواصل لتحديد موعد تسليم المشروع أو الاستفسار عن تفاصيل عقد السعر..." data-i18n-placeholder="portal-feedback-placeholder"></textarea>
+                        <button type="submit" class="btn-primary w-full" style="padding:0.85rem;">
+                            <i data-lucide="send"></i>
+                            <span data-i18n="portal-btn-send">إرسال استفسار</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast-notification">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="toast-icon"></i>
+            <span class="toast-message" id="toast-message">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script src="customer.js"></script>
+</body>
+</html>

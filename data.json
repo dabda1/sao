@@ -1,0 +1,25 @@
+{
+  "customers": [
+    { "id": "cust-1", "name": "عبد الله الحربي", "company": "أرامكو السعودية", "email": "a.harbi@aramco.com", "phone": "+966 50 123 4567", "value": 45000, "status": "proposal", "date": "2026-06-15", "password": "password123" },
+    { "id": "cust-2", "name": "سارة القحطاني", "company": "شركة النهدي الطبية", "email": "s.qahtani@nahdi.sa", "phone": "+966 54 987 6543", "value": 12500, "status": "contacted", "date": "2026-06-28", "password": "password123" },
+    { "id": "cust-3", "name": "خالد الشمري", "company": "سدافكو", "email": "k.shamri@sadafco.com", "phone": "+966 56 444 8888", "value": 68000, "status": "won", "date": "2026-07-01", "password": "password123" },
+    { "id": "cust-4", "name": "فاطمة الرويلي", "company": "مجموعة الطيار للسفر", "email": "f.rowaily@altayyar.com", "phone": "+966 55 222 1111", "value": 30000, "status": "lead", "date": "2026-07-03", "password": "password123" },
+    { "id": "cust-5", "name": "عمر العتيبي", "company": "شركة الاتصالات السعودية (STC)", "email": "o.otaibi@stc.com.sa", "phone": "+966 53 333 4444", "value": 95000, "status": "won", "date": "2026-05-20", "password": "password123" },
+    { "id": "cust-6", "name": "محمد المهندس", "company": "شركة البحر الأحمر للتطوير", "email": "m.mohandis@redsea.sa", "phone": "+966 59 777 6666", "value": 110000, "status": "proposal", "date": "2026-06-10", "password": "password123" },
+    { "id": "cust-7", "name": "ريما الدوسري", "company": "بنك الراجحي", "email": "r.dousari@alrajhibank.com.sa", "phone": "+966 50 888 9999", "value": 5000, "status": "lost", "date": "2026-06-30", "password": "password123" }
+  ],
+  "tasks": [
+    { "id": "task-1", "title": "متابعة عرض السعر مع شركة أرامكو", "clientId": "cust-1", "dueDate": "2026-07-10", "priority": "high", "completed": false },
+    { "id": "task-2", "title": "إرسال الاتفاقية القانونية المعتمدة لشركة النهدي", "clientId": "cust-2", "dueDate": "2026-07-08", "priority": "medium", "completed": false },
+    { "id": "task-3", "title": "عقد الاجتماع التعريفي الأول لمشروع البحر الأحمر", "clientId": "cust-6", "dueDate": "2026-07-15", "priority": "high", "completed": false },
+    { "id": "task-4", "title": "إرسال باقة الترحيب ودليل العميل لخالد الشمري", "clientId": "cust-3", "dueDate": "2026-07-05", "priority": "low", "completed": true }
+  ],
+  "activities": [
+    { "type": "added-task", "data": { "title": "متابعة عرض السعر مع شركة أرامكو" }, "time": "قبل ساعتين" },
+    { "type": "moved-deal", "data": { "name": "عمر العتيبي", "status": "won" }, "time": "قبل ٤ ساعات" },
+    { "type": "added-customer", "data": { "name": "فاطمة الرويلي", "company": "مجموعة الطيار للسفر" }, "time": "قبل يوم" }
+  ],
+  "messages": [
+    { "clientId": "cust-1", "message": "أهلاً بك، متى سنستلم الاتفاقية النهائية؟", "date": "2026-07-04" }
+  ]
+}

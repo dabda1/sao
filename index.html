@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة علاقات العملاء | ApexCRM</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="rtl-mode">
+    <script>
+        if (sessionStorage.getItem('apexcrm_role') !== 'admin') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">A</div>
+                    <span class="logo-text">Apex<span class="text-gradient">CRM</span></span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-tab="dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span data-i18n="nav-dashboard">لوحة التحكم</span>
+                    </li>
+                    <li class="nav-item" data-tab="customers">
+                        <i data-lucide="users"></i>
+                        <span data-i18n="nav-customers">العملاء</span>
+                    </li>
+                    <li class="nav-item" data-tab="deals">
+                        <i data-lucide="kanban"></i>
+                        <span data-i18n="nav-deals">لوحة الصفقات</span>
+                    </li>
+                    <li class="nav-item" data-tab="tasks">
+                        <i data-lucide="check-square"></i>
+                        <span data-i18n="nav-tasks">المهام</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 8px;">
+                <button id="theme-toggle" class="btn-secondary" style="justify-content: flex-start;">
+                    <i data-lucide="sun"></i>
+                    <span id="theme-btn-text" data-i18n="theme-dark">المظهر الداكن</span>
+                </button>
+                <button id="lang-toggle" class="btn-secondary" style="justify-content: flex-start;">
+                    <i data-lucide="languages"></i>
+                    <span id="lang-btn-text">English</span>
+                </button>
+                <button id="logout-btn" class="btn-secondary" style="color: var(--color-danger); border-color: rgba(239,68,68,0.2); justify-content: flex-start;">
+                    <i data-lucide="log-out"></i>
+                    <span data-i18n="btn-logout">تسجيل الخروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title-section">
+                    <h1 id="page-title" data-i18n="title-dashboard">لوحة التحكم</h1>
+                    <p id="page-subtitle" data-i18n="subtitle-dashboard">أهلاً بك مجدداً، إليك نظرة عامة على أعمالك اليوم.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="global-search" placeholder="بحث عن عملاء، شركات..." data-i18n-placeholder="search-placeholder">
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">AH</div>
+                        <div class="user-info">
+                            <span class="user-name" id="admin-user-name">أحمد الهادي</span>
+                            <span class="user-role" data-i18n="role-admin">مدير النظام</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-body">
+
+                <!-- TAB 1: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    
+                    <!-- Metrics Cards Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass">
+                            <div class="metric-header">
+                                <span class="metric-title" data-i18n="metric-total-clients">إجمالي العملاء</span>
+                                <div class="metric-icon bg-blue">
+                                    <i data-lucide="users"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value" id="metric-clients-count">0</div>
+                            <div class="metric-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+12% <span data-i18n="trend-this-month">هذا الشهر</span></span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass">
+                            <div class="metric-header">
+                                <span class="metric-title" data-i18n="metric-active-deals">الصفقات النشطة</span>
+                                <div class="metric-icon bg-purple">
+                                    <i data-lucide="dollar-sign"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value" id="metric-deals-value">$0</div>
+                            <div class="metric-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+8% <span data-i18n="trend-this-month">هذا الشهر</span></span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass">
+                            <div class="metric-header">
+                                <span class="metric-title" data-i18n="metric-won-deals">الصفقات الناجحة</span>
+                                <div class="metric-icon bg-green">
+                                    <i data-lucide="award"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value" id="metric-won-count">0</div>
+                            <div class="metric-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+18% <span data-i18n="trend-this-month">هذا الشهر</span></span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass">
+                            <div class="metric-header">
+                                <span class="metric-title" data-i18n="metric-tasks-pending">المهام المعلقة</span>
+                                <div class="metric-icon bg-yellow">
+                                    <i data-lucide="clock"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value" id="metric-tasks-count">0</div>
+                            <div class="metric-trend down">
+                                <i data-lucide="trending-down"></i>
+                                <span>-5% <span data-i18n="trend-vs-last-week">مقارنة بالأسبوع الماضي</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-grid">
+                        <div class="chart-card glass">
+                            <h3 data-i18n="chart-sales-growth">نمو المبيعات الشهري</h3>
+                            <div class="chart-container">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <h3 data-i18n="chart-deal-stages">توزيع حالات العملاء</h3>
+                            <div class="chart-container">
+                                <canvas id="stagesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Actions & Activities -->
+                    <div class="activities-section glass">
+                        <div class="section-header">
+                            <h3 data-i18n="recent-activities">آخر الأنشطة والعمليات</h3>
+                            <i data-lucide="history"></i>
+                        </div>
+                        <div class="activity-list" id="dashboard-activity-list">
+                            <!-- Activities populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: CUSTOMERS -->
+                <section id="tab-customers" class="tab-pane">
+                    <div class="action-bar glass">
+                        <div class="search-filters">
+                            <div class="input-wrapper">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="customer-search-input" placeholder="ابحث باسم العميل أو الشركة..." data-i18n-placeholder="search-customer-placeholder">
+                            </div>
+                            <select id="customer-status-filter" class="custom-select">
+                                <option value="all" data-i18n="status-all">كل الحالات</option>
+                                <option value="lead" data-i18n="status-lead">جديد (محتمل)</option>
+                                <option value="contacted" data-i18n="status-contacted">تم التواصل</option>
+                                <option value="proposal" data-i18n="status-proposal">تقديم عرض</option>
+                                <option value="won" data-i18n="status-won">تم الفوز</option>
+                                <option value="lost" data-i18n="status-lost">خسارة الصفقة</option>
+                            </select>
+                        </div>
+                        <button id="add-customer-btn" class="btn-primary">
+                            <i data-lucide="user-plus"></i>
+                            <span data-i18n="btn-add-customer">إضافة عميل جديد</span>
+                        </button>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table class="custom-table" id="customers-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th-name">اسم العميل</th>
+                                    <th data-i18n="th-company">الشركة</th>
+                                    <th data-i18n="th-email">البريد الإلكتروني</th>
+                                    <th data-i18n="th-phone">الهاتف</th>
+                                    <th data-i18n="th-value">قيمة الصفقة</th>
+                                    <th data-i18n="th-status">الحالة</th>
+                                    <th data-i18n="th-actions">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                <!-- Loaded dynamically via JS -->
+                            </tbody>
+                        </table>
+                        <div class="empty-state hidden" id="customers-empty">
+                            <i data-lucide="users-round" class="empty-icon"></i>
+                            <p data-i18n="no-customers-found">لم يتم العثور على أي عملاء مطبقين للبحث</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: DEALS (KANBAN BOARD) -->
+                <section id="tab-deals" class="tab-pane">
+                    <div class="kanban-info-bar glass">
+                        <div class="kanban-metric">
+                            <span data-i18n="pipeline-total">إجمالي خط المبيعات:</span>
+                            <strong id="kanban-total-value">$0</strong>
+                        </div>
+                        <p class="kanban-tip" data-i18n="kanban-drag-tip"><i data-lucide="info"></i> يمكنك سحب وإفلات بطاقات الصفقات لتعديل مراحلها وتحديث قيمتها.</p>
+                    </div>
+                    
+                    <div class="kanban-board">
+                        <!-- Column 1: Lead -->
+                        <div class="kanban-column" data-status="lead">
+                            <div class="column-header">
+                                <span class="column-title" data-i18n="status-lead">جديد (محتمل)</span>
+                                <span class="column-count badge-blue" id="count-lead">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-lead">
+                                <!-- Cards injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Contacted -->
+                        <div class="kanban-column" data-status="contacted">
+                            <div class="column-header">
+                                <span class="column-title" data-i18n="status-contacted">تم التواصل</span>
+                                <span class="column-count badge-purple" id="count-contacted">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-contacted">
+                                <!-- Cards injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Proposal -->
+                        <div class="kanban-column" data-status="proposal">
+                            <div class="column-header">
+                                <span class="column-title" data-i18n="status-proposal">تقديم عرض</span>
+                                <span class="column-count badge-yellow" id="count-proposal">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-proposal">
+                                <!-- Cards injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Column 4: Won -->
+                        <div class="kanban-column" data-status="won">
+                            <div class="column-header">
+                                <span class="column-title" data-i18n="status-won">تم الفوز</span>
+                                <span class="column-count badge-green" id="count-won">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-won">
+                                <!-- Cards injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Column 5: Lost -->
+                        <div class="kanban-column" data-status="lost">
+                            <div class="column-header">
+                                <span class="column-title" data-i18n="status-lost">خسارة الصفقة</span>
+                                <span class="column-count badge-red" id="count-lost">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-lost">
+                                <!-- Cards injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: TASKS -->
+                <section id="tab-tasks" class="tab-pane">
+                    <div class="tasks-layout-grid">
+                        
+                        <!-- Task Creator Form -->
+                        <div class="task-form-panel glass">
+                            <h3 id="task-form-title" data-i18n="add-new-task">إضافة مهمة جديدة</h3>
+                            <form id="task-create-form" class="custom-form">
+                                <div class="form-group">
+                                    <label for="task-title" data-i18n="task-label-title">عنوان المهمة</label>
+                                    <input type="text" id="task-title" required placeholder="مثال: إرسال العقد الفني لشركة أرامكو..." data-i18n-placeholder="task-title-placeholder">
+                                </div>
+                                <div class="form-group">
+                                    <label for="task-client" data-i18n="task-label-client">العميل المرتبط بها</label>
+                                    <select id="task-client" class="custom-select">
+                                        <!-- Client list dynamically loaded -->
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="task-due-date" data-i18n="task-label-date">تاريخ الاستحقاق</label>
+                                        <input type="date" id="task-due-date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="task-priority" data-i18n="task-label-priority">الأولوية</label>
+                                        <select id="task-priority" class="custom-select">
+                                            <option value="low" data-i18n="priority-low">منخفضة</option>
+                                            <option value="medium" data-i18n="priority-medium" selected>متوسطة</option>
+                                            <option value="high" data-i18n="priority-high">عالية</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary w-full">
+                                    <i data-lucide="plus-circle"></i>
+                                    <span data-i18n="btn-create-task">إنشاء المهمة</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Task List Display -->
+                        <div class="task-list-panel glass">
+                            <div class="section-header">
+                                <h3 data-i18n="all-tasks">قائمة المهام</h3>
+                                <div class="tasks-filters">
+                                    <button class="filter-chip active" id="task-filter-all" data-i18n="task-filter-all">الكل</button>
+                                    <button class="filter-chip" id="task-filter-pending" data-i18n="task-filter-pending">قيد الانتظار</button>
+                                    <button class="filter-chip" id="task-filter-completed" data-i18n="task-filter-completed">المكتملة</button>
+                                </div>
+                            </div>
+                            <div class="tasks-container" id="tasks-list-container">
+                                <!-- Tasks dynamically loaded -->
+                            </div>
+                            <div class="empty-state hidden" id="tasks-empty">
+                                <i data-lucide="clipboard-list" class="empty-icon"></i>
+                                <p data-i18n="no-tasks-found">لا توجد مهام معروضة</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- CUSTOMER MODAL (ADD / EDIT) -->
+    <div class="modal-overlay hidden" id="customer-modal">
+        <div class="modal-container glass animate-slideup">
+            <div class="modal-header">
+                <h3 id="modal-title" data-i18n="modal-add-title">إضافة عميل جديد</h3>
+                <button class="modal-close-btn" id="modal-close-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="customer-form" class="custom-form">
+                <input type="hidden" id="customer-id">
+                
+                <div class="form-group">
+                    <label for="client-name" data-i18n="form-label-name">اسم العميل بالكامل *</label>
+                    <input type="text" id="client-name" required placeholder="مثال: عبد الله الغامدي..." data-i18n-placeholder="name-placeholder">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="client-company" data-i18n="form-label-company">اسم الشركة / المؤسسة *</label>
+                        <input type="text" id="client-company" required placeholder="مثال: شركة الحلول الرقمية..." data-i18n-placeholder="company-placeholder">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-value" data-i18n="form-label-value">قيمة الصفقة المتوقعة ($) *</label>
+                        <input type="number" id="client-value" min="0" required placeholder="مثال: 15000..." data-i18n-placeholder="value-placeholder">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="client-email" data-i18n="form-label-email">البريد الإلكتروني *</label>
+                        <input type="email" id="client-email" required placeholder="name@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone" data-i18n="form-label-phone">رقم الجوال *</label>
+                        <input type="tel" id="client-phone" required placeholder="05xxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="client-status" data-i18n="form-label-status">مرحلة الصفقة (الحالة) *</label>
+                    <select id="client-status" class="custom-select">
+                        <option value="lead" data-i18n="status-lead">جديد (محتمل)</option>
+                        <option value="contacted" data-i18n="status-contacted">تم التواصل</option>
+                        <option value="proposal" data-i18n="status-proposal">تقديم عرض</option>
+                        <option value="won" data-i18n="status-won">تم الفوز</option>
+                        <option value="lost" data-i18n="status-lost">خسارة الصفقة</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="modal-cancel-btn" data-i18n="btn-cancel">إلغاء</button>
+                    <button type="submit" class="btn-primary" id="modal-submit-btn">
+                        <span data-i18n="btn-save">حفظ العميل</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast hidden" id="toast-notification">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="toast-icon"></i>
+            <span class="toast-message" id="toast-message">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

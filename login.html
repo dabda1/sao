@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | ApexCRM</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific login layouts */
+        .login-body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--bg-base);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-main);
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-logo {
+            margin-bottom: 2rem;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .login-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .login-logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .login-header-text {
+            margin-bottom: 2.2rem;
+        }
+
+        .login-header-text h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header-text p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Float actions on login card */
+        .login-controls {
+            position: absolute;
+            top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .rtl-mode .login-controls { left: 20px; }
+        .ltr-mode .login-controls { right: 20px; }
+
+        .btn-icon-login {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-icon-login:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+        }
+
+        .login-form-group {
+            margin-bottom: 1.5rem;
+            text-align: start;
+        }
+
+        .login-form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .login-input-wrapper {
+            position: relative;
+        }
+
+        .login-input-wrapper i {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            width: 18px;
+            height: 18px;
+        }
+
+        .rtl-mode .login-input-wrapper i { right: 14px; }
+        .ltr-mode .login-input-wrapper i { left: 14px; }
+
+        .login-input-wrapper input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .rtl-mode .login-input-wrapper input { padding-right: 2.5rem; }
+        .ltr-mode .login-input-wrapper input { padding-left: 2.5rem; }
+
+        .login-input-wrapper input:focus {
+            border-color: #4facfe;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.15);
+        }
+
+        .login-tip-box {
+            background: rgba(79, 172, 254, 0.06);
+            border: 1px solid rgba(79, 172, 254, 0.15);
+            border-radius: 10px;
+            padding: 0.85rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            text-align: start;
+            line-height: 1.4;
+        }
+
+        .login-tip-box strong {
+            color: #4facfe;
+        }
+        
+        .error-message-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="rtl-mode login-body">
+
+    <div class="login-card glass">
+        <!-- Floating controls (Theme + Lang) -->
+        <div class="login-controls">
+            <button id="theme-toggle" class="btn-icon-login" title="تغيير المظهر">
+                <i data-lucide="sun"></i>
+            </button>
+            <button id="lang-toggle" class="btn-icon-login" title="English / العربية">
+                <i data-lucide="languages"></i>
+            </button>
+        </div>
+
+        <div class="login-logo animate-slideup">
+            <div class="login-logo-icon">A</div>
+            <span class="login-logo-text">Apex<span class="text-gradient">CRM</span></span>
+        </div>
+
+        <div class="login-header-text animate-slideup">
+            <h2 id="login-welcome-title">تسجيل الدخول للنظام</h2>
+            <p id="login-welcome-subtitle">يرجى إدخال بيانات حسابك للولوج لبوابة الخدمة.</p>
+        </div>
+
+        <div class="error-message-box" id="error-box">
+            خطأ في اسم المستخدم أو كلمة المرور
+        </div>
+
+        <form id="login-form" class="custom-form animate-slideup">
+            <div class="login-form-group">
+                <label for="username" id="label-username">اسم المستخدم أو البريد الإلكتروني</label>
+                <div class="login-input-wrapper">
+                    <i data-lucide="user"></i>
+                    <input type="text" id="username" required placeholder="admin أو البريد الإلكتروني...">
+                </div>
+            </div>
+
+            <div class="login-form-group">
+                <label for="password" id="label-password">كلمة المرور</label>
+                <div class="login-input-wrapper">
+                    <i data-lucide="lock"></i>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary w-full" style="margin-top: 1rem; padding: 0.85rem;">
+                <i data-lucide="log-in"></i>
+                <span id="btn-login-text">دخول النظام</span>
+            </button>
+        </form>
+
+        <div class="login-tip-box animate-slideup">
+            <i data-lucide="info" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-inline-end: 4px;"></i>
+            <span id="login-tip-text">
+                للدخول كمدير: استخدم <strong>admin</strong> وكلمة المرور <strong>admin123</strong>.
+                <br>للدخول كعميل: استخدم البريد الإلكتروني للعميل (مثال: <strong>a.harbi@aramco.com</strong>) وكلمة مرور <strong>password123</strong>.
+            </span>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast-notification">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="toast-icon"></i>
+            <span class="toast-message" id="toast-message">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script>
+        // Language setup dictionary
+        const loginTranslations = {
+            ar: {
+                title: "تسجيل الدخول | ApexCRM",
+                welcomeTitle: "تسجيل الدخول للنظام",
+                welcomeSubtitle: "يرجى إدخال بيانات حسابك للولوج لبوابة الخدمة.",
+                labelUser: "اسم المستخدم أو البريد الإلكتروني",
+                labelPass: "كلمة المرور",
+                btnLogin: "دخول النظام",
+                tipText: "للدخول كمدير: استخدم <strong>admin</strong> وكلمة المرور <strong>admin123</strong>. <br>للدخول كعميل: استخدم البريد الإلكتروني للعميل (مثال: <strong>a.harbi@aramco.com</strong>) وكلمة مرور <strong>password123</strong>.",
+                errorMsg: "اسم المستخدم أو كلمة المرور غير صحيحة",
+                placeholderUser: "admin أو البريد الإلكتروني..."
+            },
+            en: {
+                title: "Login | ApexCRM",
+                welcomeTitle: "Sign In to System",
+                welcomeSubtitle: "Enter your account credentials to access your dashboard.",
+                labelUser: "Username or Email Address",
+                labelPass: "Password",
+                btnLogin: "Log In",
+                tipText: "To log in as admin: Use <strong>admin</strong> and password <strong>admin123</strong>. <br>To log in as customer: Use customer email (e.g., <strong>a.harbi@aramco.com</strong>) and password <strong>password123</strong>.",
+                errorMsg: "Invalid username or password",
+                placeholderUser: "admin or email address..."
+            }
+        };
+
+        let currentLang = localStorage.getItem('apexcrm_lang') || 'ar';
+        let currentTheme = localStorage.getItem('apexcrm_theme') || 'dark';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTheme(currentTheme);
+            applyLanguage(currentLang);
+            lucide.createIcons();
+
+            // Language Switcher
+            document.getElementById('lang-toggle').addEventListener('click', () => {
+                currentLang = currentLang === 'ar' ? 'en' : 'ar';
+                localStorage.setItem('apexcrm_lang', currentLang);
+                applyLanguage(currentLang);
+            });
+
+            // Theme Switcher
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('apexcrm_theme', currentTheme);
+                applyTheme(currentTheme);
+            });
+
+            // Login Form Submission
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const errorBox = document.getElementById('error-box');
+
+                errorBox.style.display = 'none';
+
+                try {
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    const resData = await response.json();
+                    
+                    if (response.ok && resData.status === 'success') {
+                        // Store roles in session storage
+                        sessionStorage.setItem('apexcrm_role', resData.role);
+                        sessionStorage.setItem('apexcrm_username', resData.name);
+                        
+                        if (resData.role === 'customer') {
+                            sessionStorage.setItem('apexcrm_customer_id', resData.id);
+                        }
+
+                        // Redirect
+                        window.location.href = resData.redirect;
+                    } else {
+                        showLoginError(resData);
+                    }
+                } catch (err) {
+                    console.error("Login request error", err);
+                    errorBox.textContent = currentLang === 'ar' 
+                        ? 'فشل الاتصال بالخادم، يرجى تشغيل server.py' 
+                        : 'Failed to connect to backend server. Ensure server.py is running.';
+                    errorBox.style.display = 'block';
+                }
+            });
+        });
+
+        function showLoginError(resData) {
+            const errorBox = document.getElementById('error-box');
+            errorBox.textContent = currentLang === 'ar' 
+                ? (resData.message_ar || loginTranslations.ar.errorMsg)
+                : (resData.message_en || loginTranslations.en.errorMsg);
+            errorBox.style.display = 'block';
+        }
+
+        function applyTheme(theme) {
+            const body = document.body;
+            const themeBtn = document.getElementById('theme-toggle');
+            
+            if (theme === 'light') {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                themeBtn.innerHTML = '<i data-lucide="moon"></i>';
+            } else {
+                body.classList.remove('light-theme');
+                body.classList.add('dark-theme');
+                themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        function applyLanguage(lang) {
+            const body = document.body;
+            const t = loginTranslations[lang];
+
+            document.title = t.title;
+            document.getElementById('login-welcome-title').textContent = t.welcomeTitle;
+            document.getElementById('login-welcome-subtitle').textContent = t.welcomeSubtitle;
+            document.getElementById('label-username').textContent = t.labelUser;
+            document.getElementById('label-password').textContent = t.labelPass;
+            document.getElementById('btn-login-text').textContent = t.btnLogin;
+            document.getElementById('login-tip-text').innerHTML = t.tipText;
+            document.getElementById('username').placeholder = t.placeholderUser;
+
+            if (lang === 'ar') {
+                body.className = 'rtl-mode login-body';
+                body.dir = 'rtl';
+            } else {
+                body.className = 'ltr-mode login-body';
+                body.dir = 'ltr';
+            }
+
+            // Keep theme class intact
+            applyTheme(currentTheme);
+        }
+    </script>
+</body>
+</html>
